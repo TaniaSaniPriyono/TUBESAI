@@ -251,6 +251,7 @@ data_hasil_testing["Keterangan"] = (
     False: "Salah"
 })
 
+
 os.makedirs("hasil", exist_ok=True)
 
 data_hasil_testing.to_csv(
@@ -392,6 +393,19 @@ hasil_pengujian.to_csv(
 
 print("[12] HASIL PENGUJIAN K DISIMPAN")
 
+
+# BASELINE
+from sklearn.dummy import DummyClassifier
+
+dummy = DummyClassifier(strategy="most_frequent").fit(X_train, y_train)
+y_dummy = dummy.predict(X_test)
+
+print("\n[BASELINE]")
+print(f"Baseline akurasi : {accuracy_score(y_test, y_dummy) * 100:.2f}%")
+print(f"Baseline F1 macro: {f1_score(y_test, y_dummy, average='macro') * 100:.2f}%")
+
+i = grid_search.best_index_
+print(f"CV: {hasil_k['mean_test_score'][i] * 100:.2f}% ± {hasil_k['std_test_score'][i] * 100:.2f}%")
 
 
 # ============================================================
